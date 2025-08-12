@@ -20,8 +20,8 @@ const MessageSchema = new mongoose.Schema({
   phone: {
     type: String,
     require: true,
-    minLength: [11, "Phone Number Must Contain exact 11 Digit"],
-    maxLength: [11, "Phone Number Must Contain exact 11 Digit"],
+    minLength: [10, "Phone Number Must Contain exact 10 Digit"],
+    maxLength: [10, "Phone Number Must Contain exact 10 Digit"],
   },
   message: {
     type: String,

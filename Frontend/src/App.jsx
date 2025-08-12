@@ -44,6 +44,7 @@ const App = () => {
           <Route path="/about" element={<About />} />
           <Route path="/register" element={<Register />} />
           <Route path="/login" element={<Login />} />
+          <Route path="/signin" element={<Login />} />
         </Routes>
         <ToastContainer position="top-center" />
         <Footer />
