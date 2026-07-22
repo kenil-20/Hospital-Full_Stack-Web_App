@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply scroll-smooth;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply bg-rose-50/30 text-gray-800 antialiased overflow-x-hidden;
+    font-family:
+      "Inter",
+      system-ui,
+      -apple-system,
+      sans-serif;
+  }
+
+  #root {
+    @apply min-h-screen flex flex-col;
+  }
+
+  ::-webkit-scrollbar {
+    @apply w-2;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-rose-50;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gradient-to-b from-rose-400 to-pink-500 rounded-full;
+  }
+}
+
+@layer components {
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-rose-500 to-pink-600 bg-clip-text text-transparent;
+  }
+
+  .gradient-text-gold {
+    @apply bg-gradient-to-r from-gold-500 to-amber-400 bg-clip-text text-transparent;
+  }
+
+  .gradient-bg {
+    @apply bg-gradient-to-r from-rose-500 to-pink-600;
+  }
+
+  .gradient-bg-gold {
+    @apply bg-gradient-to-r from-gold-500 to-amber-500;
+  }
+
+  .btn-primary {
+    @apply px-6 py-3 bg-gradient-to-r from-rose-500 to-pink-600 
+           text-white font-medium rounded-full 
+           hover:from-rose-600 hover:to-pink-700 
+           transform hover:scale-[1.02] active:scale-[0.98]
+           shadow-lg shadow-rose-500/30 hover:shadow-rose-600/40
+           transition-all duration-200 disabled:opacity-70 disabled:cursor-not-allowed
+           inline-flex items-center justify-center gap-2;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 bg-white text-gray-700 font-medium rounded-full 
+           border border-rose-200
+           hover:bg-rose-50 hover:border-rose-300
+           transform hover:scale-[1.02] active:scale-[0.98]
+           shadow-md hover:shadow-lg
+           transition-all duration-200
+           inline-flex items-center justify-center gap-2;
+  }
+
+  .btn-gold {
+    @apply px-6 py-3 bg-gradient-to-r from-gold-500 to-amber-500 
+           text-white font-medium rounded-full 
+           hover:from-gold-600 hover:to-amber-600 
+           transform hover:scale-[1.02] active:scale-[0.98]
+           shadow-lg shadow-gold-500/30 hover:shadow-gold-600/40
+           transition-all duration-200
+           inline-flex items-center justify-center gap-2;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl border border-rose-200 bg-white/80
+           focus:outline-none focus:ring-2 focus:ring-rose-500 focus:border-transparent
+           transition-all duration-200 placeholder:text-gray-400
+           backdrop-blur-sm;
+  }
+
+  .glass-effect {
+    @apply bg-white/70 backdrop-blur-md border border-white/50 shadow-xl;
+  }
+
+  .card-hover {
+    @apply hover:scale-[1.02] hover:shadow-2xl transition-all duration-300;
+  }
+
+  .beauty-card {
+    @apply bg-white rounded-3xl shadow-xl overflow-hidden border border-rose-100/50
+           hover:shadow-2xl transition-all duration-300;
+  }
+}

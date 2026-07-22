@@ -8,16 +8,22 @@ import MessageRouter from "./router/MessageRouter.js";
 import { errorMiddleware } from "./middlewares/ErrorMiddleware.js";
 import UserRouter from "./router/UserRouter.js";
 import AppointmentRouter from "./router/AppointmentRouter.js";
+import MediaRouter from "./router/MediaRouter.js";
 
 const app = express();
 config({ path: "./.env" });
 
 app.use(
   cors({
-    origin: [process.env.FRONTEND_URL, process.env.DASHBOARD_URL],
+    origin: [
+      process.env.FRONTEND_URL,
+      "http://localhost:3000",
+      "http://localhost:5173",
+      "http://localhost:5174",
+    ],
     methods: ["GET", "POST", "PUT", "DELETE"],
     credentials: true,
-  })
+  }),
 );
 
 app.use(cookieParser());
@@ -27,11 +33,13 @@ app.use(
   fileUpload({
     useTempFiles: true,
     tempFileDir: "/tmp/",
-  })
+  }),
 );
+
 app.use("/api/v1/message", MessageRouter);
 app.use("/api/v1/user", UserRouter);
 app.use("/api/v1/appointment", AppointmentRouter);
+app.use("/api/v1/media", MediaRouter);
 
 dbConnection();
 

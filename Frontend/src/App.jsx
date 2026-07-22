@@ -1,17 +1,17 @@
 import React, { useContext, useEffect } from "react";
-import "./App.css";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { AnimatePresence } from "framer-motion";
 import Home from "./pages/Home";
 import Appointment from "./pages/Appointment";
 import About from "./pages/About";
 import Register from "./pages/Register";
 import Login from "./pages/Login";
-import { ToastContainer } from "react-toastify";
 import Footer from "./components/Footer";
-import "react-toastify/dist/ReactToastify.css";
 import Navbar from "./components/Navbar";
 import { Context } from "./main";
 import axios from "axios";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 const App = () => {
   const { isAuthenticated, setIsAuthenticated, setUser } = useContext(Context);
@@ -23,7 +23,7 @@ const App = () => {
           "http://localhost:4000/api/v1/user/patient/me",
           {
             withCredentials: true,
-          }
+          },
         );
         setIsAuthenticated(true);
         setUser(response.data.user);
@@ -33,23 +33,39 @@ const App = () => {
       }
     };
     fetchUser();
-  }, [isAuthenticated]);
+  }, []);
+
   return (
-    <>
-      <Router>
+    <Router>
+      <div className="min-h-screen flex flex-col bg-gradient-to-br from-rose-50/30 via-white to-pink-50/30">
         <Navbar />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/appointment" element={<Appointment />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/register" element={<Register />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/signin" element={<Login />} />
-        </Routes>
-        <ToastContainer position="top-center" />
+        <main className="flex-1">
+          <AnimatePresence mode="wait">
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/appointment" element={<Appointment />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/register" element={<Register />} />
+              <Route path="/login" element={<Login />} />
+              <Route path="/signin" element={<Login />} />
+            </Routes>
+          </AnimatePresence>
+        </main>
         <Footer />
-      </Router>
-    </>
+        <ToastContainer
+          position="top-right"
+          autoClose={3000}
+          hideProgressBar={false}
+          newestOnTop
+          closeOnClick
+          rtl={false}
+          pauseOnFocusLoss
+          draggable
+          pauseOnHover
+          theme="light"
+        />
+      </div>
+    </Router>
   );
 };
 

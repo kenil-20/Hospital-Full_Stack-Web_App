@@ -4,7 +4,7 @@ import {
   getAllAppointment,
   postAppointment,
   updateAppointmentStatus,
-} from "../conroller/AppointmentControler.js";
+} from "../controller/AppointmentControler.js";
 import {
   isAdminAuthenticated,
   isPatientAuthenticated,
